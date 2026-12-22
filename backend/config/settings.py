@@ -90,3 +90,7 @@ if _env.exists():
 TELEGRAM_BOT_TOKEN = os.getenv('TELEGRAM_BOT_TOKEN', '')
 SECRET_KEY = os.environ['DJANGO_SECRET_KEY']
 TELEGRAM_BOT_USERNAME = os.getenv('TELEGRAM_BOT_USERNAME', '').lstrip('@')
+if os.getenv("RAILWAY_ENVIRONMENT"):
+    DEBUG = False
+    ALLOWED_HOSTS = [os.getenv("RAILWAY_PUBLIC_DOMAIN", ""), "healthcheck.railway.app"]
+    CSRF_TRUSTED_ORIGINS = ["https://" + os.getenv("RAILWAY_PUBLIC_DOMAIN", "")]
