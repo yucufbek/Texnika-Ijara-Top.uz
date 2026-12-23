@@ -94,3 +94,4 @@ if os.getenv("RAILWAY_ENVIRONMENT"):
     DEBUG = False
     ALLOWED_HOSTS = [os.getenv("RAILWAY_PUBLIC_DOMAIN", ""), "healthcheck.railway.app"]
     CSRF_TRUSTED_ORIGINS = ["https://" + os.getenv("RAILWAY_PUBLIC_DOMAIN", "")]
+ALLOWED_HOSTS += [".up.railway.app"]
