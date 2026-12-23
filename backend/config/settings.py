@@ -99,3 +99,4 @@ ALLOWED_HOSTS += [".up.railway.app"]
 MIDDLEWARE.insert(1, "whitenoise.middleware.WhiteNoiseMiddleware")
 WHITENOISE_ROOT = BASE_DIR / "frontend_dist"
 WHITENOISE_INDEX_FILE = True
+TELEGRAM_BOT_USERNAME = TELEGRAM_BOT_USERNAME or "texnika_ijara_top_bot"
