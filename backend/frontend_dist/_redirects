@@ -1,0 +1,3 @@
+/api/*  https://texnika-ijara-topuz.up.railway.app/api/:splat  200
+/media/*  https://texnika-ijara-topuz.up.railway.app/media/:splat  200
+/*  /index.html  200

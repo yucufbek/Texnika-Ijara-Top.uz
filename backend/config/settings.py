@@ -95,3 +95,7 @@ if os.getenv("RAILWAY_ENVIRONMENT"):
     ALLOWED_HOSTS = [os.getenv("RAILWAY_PUBLIC_DOMAIN", ""), "healthcheck.railway.app"]
     CSRF_TRUSTED_ORIGINS = ["https://" + os.getenv("RAILWAY_PUBLIC_DOMAIN", "")]
 ALLOWED_HOSTS += [".up.railway.app"]
+
+MIDDLEWARE.insert(1, "whitenoise.middleware.WhiteNoiseMiddleware")
+WHITENOISE_ROOT = BASE_DIR / "frontend_dist"
+WHITENOISE_INDEX_FILE = True

@@ -17,3 +17,7 @@ urlpatterns = [
     path('api/logout/', api.logout),
     path('api/', include(router.urls)),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+from django.urls import re_path
+from django.http import FileResponse
+from django.conf import settings
+urlpatterns += [re_path(r"^(?!api/|admin/|media/).*$", lambda r: FileResponse(open(settings.BASE_DIR / "frontend_dist" / "index.html", "rb")))]
